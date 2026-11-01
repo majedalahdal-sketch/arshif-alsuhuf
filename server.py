@@ -22,7 +22,7 @@ ORIG  = os.path.join(SITE, 'كاش_أصول'); os.makedirs(ORIG, exist_ok=True)
 IMG_BASE = (os.environ.get('IMG_BASE') or '').rstrip('/')
 BIND = os.environ.get('BIND', '127.0.0.1')
 PORT = int(os.environ.get('PORT', '8017'))
-CROP_CACHE_MAX = 2_000_000_000     # سقف كاش القصاصات بالبايت
+CROP_CACHE_MAX = int(os.environ.get('CROP_CACHE_MAX', 10_000_000_000))  # سقف كاش القصاصات
 ORIG_CACHE_MAX = 6_000_000_000     # سقف كاش الأصول المجلوبة من IMG_BASE
 
 def trim_dir(d, cap):
